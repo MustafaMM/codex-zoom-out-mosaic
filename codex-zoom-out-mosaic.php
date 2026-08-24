@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Codex Zoom-Out Mosaic for Elementor
  * Description: A full-width, scroll-scrubbed 10 × 6 image mosaic that zooms from its grayscale middle four tiles into a colorful grid with a centered headline.
- * Version: 1.0.11
+ * Version: 1.0.12
  * Author: Codex
  * Text Domain: codex-zoom-out-mosaic
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CZOM_VERSION', '1.0.11' );
+define( 'CZOM_VERSION', '1.0.12' );
 define( 'CZOM_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CZOM_URL', plugin_dir_url( __FILE__ ) );
 

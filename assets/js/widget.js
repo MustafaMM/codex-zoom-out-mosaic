@@ -191,10 +191,10 @@
 
 			const distance = Math.max( 200, Math.min( 700, Number( this.settings.scrollDistance ) || 300 ) );
 			const headlineStart = Math.max( 0.35, Math.min( 0.9, Number( this.settings.headlineStart ) || 0.55 ) );
-			const configuredSmoothing = Number( this.settings.scrub );
+			const configuredSmoothing = Number( this.settings.continuity );
 			const smoothing = Number.isFinite( configuredSmoothing ) && configuredSmoothing > 0
-				? Math.max( 0.1, Math.min( 2, configuredSmoothing ) )
-				: 0.4;
+				? Math.max( 0.05, Math.min( 0.5, configuredSmoothing ) )
+				: 0.18;
 			const overlayStart = Math.max( 0, Math.min( 80, Number( this.settings.overlayStart ) || 0 ) ) / 100;
 			const overlayEnd = Math.max( 0, Math.min( 80, Number( this.settings.overlayEnd ) || 0 ) ) / 100;
 
@@ -293,8 +293,11 @@
 				this.progressTween = window.gsap.to( this.timeline, {
 					progress,
 					duration: this.nativeSmoothing,
-					ease: 'power1.out',
+					ease: 'power2.out',
 					overwrite: true,
+					onUpdate: () => {
+						this.root.dataset.czomRendered = this.timeline.progress().toFixed( 4 );
+					},
 					onComplete: () => {
 						this.progressTween = null;
 					}
@@ -303,6 +306,7 @@
 			}
 
 			this.timeline.progress( progress ).pause();
+			this.root.dataset.czomRendered = progress.toFixed( 4 );
 		}
 
 		applyStaticState( editor ) {

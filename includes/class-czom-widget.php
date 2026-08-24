@@ -260,15 +260,15 @@ class Codex_Zoom_Out_Mosaic_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
-			'scrub_smoothing',
+			'scroll_continuity',
 			array(
-				'label'       => esc_html__( 'Scrub smoothing', 'codex-zoom-out-mosaic' ),
+				'label'       => esc_html__( 'Scroll continuity', 'codex-zoom-out-mosaic' ),
 				'type'        => Controls_Manager::NUMBER,
-				'min'         => 0,
-				'max'         => 2,
-				'step'        => 0.1,
-				'default'     => 0.4,
-				'description' => esc_html__( 'A short catch-up softens wheel and touchpad steps. Zero uses the balanced 0.4-second default.', 'codex-zoom-out-mosaic' ),
+				'min'         => 0.05,
+				'max'         => 0.5,
+				'step'        => 0.01,
+				'default'     => 0.18,
+				'description' => esc_html__( 'A short local ease, in seconds, that lets the motion decelerate after scrolling stops.', 'codex-zoom-out-mosaic' ),
 			)
 		);
 
@@ -465,16 +465,13 @@ class Codex_Zoom_Out_Mosaic_Widget extends Widget_Base {
 		$headline   = isset( $settings['headline'] ) ? $settings['headline'] : '';
 		$aria       = isset( $settings['aria_label'] ) ? $settings['aria_label'] : '';
 
-		$scrub_smoothing = isset( $settings['scrub_smoothing'] ) ? (float) $settings['scrub_smoothing'] : 0.4;
-		if ( $scrub_smoothing <= 0 ) {
-			$scrub_smoothing = 0.4;
-		}
+		$continuity = isset( $settings['scroll_continuity'] ) ? (float) $settings['scroll_continuity'] : 0.18;
 
 		$motion_settings = array(
 			'finalOverscan'  => $overscan,
 			'scrollDistance' => $distance,
 			'headlineStart'  => max( 0.35, min( 0.9, isset( $settings['headline_start'] ) ? (float) $settings['headline_start'] : 0.55 ) ),
-			'scrub'          => max( 0.1, min( 2, $scrub_smoothing ) ),
+			'continuity'     => max( 0.05, min( 0.5, $continuity ) ),
 			'mobileBehavior' => ( isset( $settings['mobile_behavior'] ) && 'animate' === $settings['mobile_behavior'] ) ? 'animate' : 'static',
 			'startGrayscale' => max( 0, min( 100, $this->setting_number( $settings, 'start_grayscale', 100 ) ) ),
 			'startContrast'  => max( 40, min( 160, $this->setting_number( $settings, 'start_contrast', 85 ) ) ),
